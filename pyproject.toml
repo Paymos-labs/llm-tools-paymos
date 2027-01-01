@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "llm-tools-paymos"
-version = "1.0.0"
+version = "1.0.1"
 description = "Hardened Paymos Toolbox plugin for the llm CLI (server time, custodial balances, invoices, catalog, and constant-time webhook verification)"
 readme = "README.md"
 license = "MIT"

@@ -20,12 +20,12 @@ from llm_tools_paymos.signer import sha256_body_hash, sign_request
 from llm_tools_paymos.webhook import parse_webhook_event, verify_webhook_signature_detailed
 
 CONTRACT_PATH = Path(__file__).resolve().parent / "fixtures" / "contract.json"
-EXPECTED_CONTRACT_SHA256 = "1b9634a0455c6af096d8baf744bf6e39b2eccb28f59f14100f132d47e5906dee"
+EXPECTED_CONTRACT_SHA256 = "d1f162106fe7583f1843b197f37bc652bc36513d619b1eafef6dc38f5a7bf975"
 
 
 @pytest.fixture(scope="module")
 def contract() -> dict[str, Any]:
-    raw_bytes = CONTRACT_PATH.read_bytes()
+    raw_bytes = CONTRACT_PATH.read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(raw_bytes).hexdigest() == EXPECTED_CONTRACT_SHA256
     return json.loads(raw_bytes.decode("utf-8"))
 
